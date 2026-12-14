@@ -37,6 +37,7 @@ public:
                       Column column,
                       const QVariant &value, quint8 role);
     void setFileStatus(const QModelIndex &index, FileStatus status);
+    void setFileHashTimeSpeed(const QModelIndex &index, const FileValues &values);
     bool changeFileStatus(const QModelIndex &index, FileStatus status);
     void setConsiderDateModified(bool consider);
     void updateDateTime();

@@ -95,6 +95,14 @@ void DataMaintainer::setFileStatus(const QModelIndex &index, FileStatus status)
     setItemValue(index, Column::ColumnStatus, format::fileItemStatus(status), Qt::DisplayRole);
 }
 
+void DataMaintainer::setFileHashTimeSpeed(const QModelIndex &index, const FileValues &values)
+{
+    setItemValue(index, Column::ColumnElapsed, values.hash_time, TreeItem::FallbackRole);
+    setItemValue(index, Column::ColumnElapsed, format::msecsToReadable(values.hash_time));
+    setItemValue(index, Column::ColumnSpeed, values.hash_speed(), TreeItem::FallbackRole);
+    setItemValue(index, Column::ColumnSpeed, format::processSpeed(values.hash_speed()));
+}
+
 bool DataMaintainer::changeFileStatus(const QModelIndex &index, FileStatus status)
 {
     const FileStatus oldStatus = TreeModel::itemFileStatus(index);
