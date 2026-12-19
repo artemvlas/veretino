@@ -183,25 +183,10 @@ QVariant TreeModel::data(const QModelIndex &curIndex, int role) const
         }
     }
 
-    if (role != Qt::DisplayRole && role != Qt::EditRole && role != TreeItem::FallbackRole)
-        return QVariant();
+    // if (role != Qt::DisplayRole && role != Qt::EditRole && role != TreeItem::FallbackRole)
+    //     return QVariant();
 
     const QVariant tiData = getItem(curIndex)->data(curIndex.column(), role);
-
-    // if (tiData.isValid() && role != RawDataRole) {
-    //     switch(curIndex.column()) {
-    //     case ColumnSize:
-    //         return format::dataSizeReadable(tiData.toLongLong());
-    //     case ColumnStatus:
-    //         return format::fileItemStatus(tiData.value<FileStatus>());
-    //     case ColumnElapsed:
-    //         return format::msecsToReadable(tiData.toLongLong());
-    //     case ColumnSpeed:
-    //         return format::processSpeed(tiData.toLongLong());
-    //     default:
-    //         break;
-    //     }
-    // }
 
     return tiData;
 }

@@ -13,9 +13,9 @@ public:
     enum ItemDataRoles : quint8 { FallbackRole = 100 };
 
     struct Data {
-        Data() {}
+        explicit Data() {}
         Data(const QVariant &data, quint8 role = Qt::DisplayRole) : _data{{role, data}} {}
-        //explicit Data(const QString &str) : _data{{Qt::DisplayRole, str}} {}
+
         void setData(const QVariant &data, quint8 role = Qt::DisplayRole) { _data.insert(role, data); }
         QVariant data(quint8 role = Qt::DisplayRole) const { return _data.value(role); }
 

@@ -20,8 +20,6 @@ public:
     explicit TreeModel(QObject *parent = nullptr);
     ~TreeModel();
 
-    //enum ItemDataRoles { RawDataRole = 1000 };
-
     enum Column {
         ColumnName,
         ColumnSize,
