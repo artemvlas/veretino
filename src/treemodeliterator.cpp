@@ -99,17 +99,17 @@ QString TreeModelIterator::path(const QModelIndex &root) const
 
 qint64 TreeModelIterator::size() const
 {
-    return data(Column::ColumnSize).toLongLong();
+    return data(Column::ColumnSize, TreeItem::FallbackRole).toLongLong();
 }
 
 FileStatus TreeModelIterator::status() const
 {
-    return data(Column::ColumnStatus).value<FileStatus>();
+    return data(Column::ColumnStatus, TreeItem::FallbackRole).value<FileStatus>();
 }
 
 Digest TreeModelIterator::checksum() const
 {
-    Digest digest(data(Column::ColumnChecksum).toByteArray());
+    Digest digest(data(Column::ColumnChecksum, Qt::DisplayRole).toByteArray());
     return digest;
 }
 
