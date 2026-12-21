@@ -102,7 +102,7 @@ void Manager::processFileSha(const QString &filePath, QCryptographicHash::Algori
 
     // result handling
     if (!m_proc->isCanceled()) {
-        fileVal.hash_purpose = purp;
+        fileVal.hashPurpose = purp;
         emit fileProcessed(filePath, fileVal);
     }
 }
@@ -435,7 +435,7 @@ FileValues Manager::hashFile(const QString &filePath, QCryptographicHash::Algori
     FileValues fileVal(fi.size());
 
     if (calckind == Verification)
-        fileVal.hash_purpose = FileValues::HashingPurpose::Verify;
+        fileVal.hashPurpose = FileValues::HashingPurpose::Verify;
 
     if (!m_proc->hasTotalSize())
         m_proc->setTotalSize(fileVal.size);
@@ -448,7 +448,7 @@ FileValues Manager::hashFile(const QString &filePath, QCryptographicHash::Algori
 
         // automatic choose: '.checksum' or '.reChecksum'
         fileVal.defaultChecksum().set(m_shaCalc.calculate(filePath, algo));
-        fileVal.hash_time = m_elapsedTimer.elapsed();
+        fileVal.hashTime = m_elapsedTimer.elapsed();
     }
     catch (const Exception& e) {
         switch (e.errorCode) {

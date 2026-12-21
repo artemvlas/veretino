@@ -166,6 +166,7 @@ QVariant TreeModel::data(const QModelIndex &curIndex, int role) const
         }
     }
 
+    // TODO: refactor to store ForegroundRole values on TreeItem
     if (role == Qt::ForegroundRole) {
         if (curIndex.column() == ColumnStatus || curIndex.column() == ColumnChecksum) {
             switch (itemFileStatus(curIndex)) {
@@ -182,9 +183,6 @@ QVariant TreeModel::data(const QModelIndex &curIndex, int role) const
             return QColor(Qt::darkGreen);
         }
     }
-
-    // if (role != Qt::DisplayRole && role != Qt::EditRole && role != TreeItem::FallbackRole)
-    //     return QVariant();
 
     const QVariant tiData = getItem(curIndex)->data(curIndex.column(), role);
 

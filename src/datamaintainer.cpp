@@ -97,10 +97,10 @@ void DataMaintainer::setFileStatus(const QModelIndex &index, FileStatus status)
 
 void DataMaintainer::setFileHashTimeSpeed(const QModelIndex &index, const FileValues &values)
 {
-    setItemValue(index, Column::ColumnElapsed, values.hash_time, TreeItem::FallbackRole);
-    setItemValue(index, Column::ColumnElapsed, format::msecsToReadable(values.hash_time));
-    setItemValue(index, Column::ColumnSpeed, values.hash_speed(), TreeItem::FallbackRole);
-    setItemValue(index, Column::ColumnSpeed, format::processSpeed(values.hash_speed()));
+    setItemValue(index, Column::ColumnElapsed, values.hashTime, TreeItem::FallbackRole);
+    setItemValue(index, Column::ColumnElapsed, format::msecsToReadable(values.hashTime));
+    setItemValue(index, Column::ColumnSpeed, values.hashSpeed(), TreeItem::FallbackRole);
+    setItemValue(index, Column::ColumnSpeed, format::processSpeed(values.hashSpeed()));
 }
 
 bool DataMaintainer::changeFileStatus(const QModelIndex &index, FileStatus status)

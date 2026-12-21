@@ -25,14 +25,14 @@ DialogFileProcResult::DialogFileProcResult(const QString &filePath, const FileVa
     m_icons.setTheme(palette());
 
     setFileName(m_filePath);
-    setExtLineVisible(m_values.hash_purpose != FileValues::HashingPurpose::SaveToDigestFile);
+    setExtLineVisible(m_values.hashPurpose != FileValues::HashingPurpose::SaveToDigestFile);
 
     if (m_values.status & FileValues::CombCalcError) {
         setModeReadError();
         return;
     }
 
-    switch (m_values.hash_purpose) {
+    switch (m_values.hashPurpose) {
     case FileValues::HashingPurpose::Generic:
         setModeComputed();
         break;
@@ -184,7 +184,7 @@ void DialogFileProcResult::setFileName(const QString &filePath)
 void DialogFileProcResult::setExtLineVisible(bool visible)
 {
     const bool hasSize = (m_values.size >= 0);
-    const bool hasHashTime = (m_values.hash_time >= 0);
+    const bool hasHashTime = (m_values.hashTime >= 0);
     const bool hasDigest = !m_values.defaultChecksum().isEmpty();
 
     m_ui->labelFileSize->setVisible(visible && hasSize);
@@ -198,7 +198,7 @@ void DialogFileProcResult::setExtLineVisible(bool visible)
 
     if (hasHashTime) {
         m_ui->labelSpeed->setText(QStringLiteral(u"Speed: ")
-                                  + format::processSpeed(m_values.size, m_values.hash_time));
+                                  + format::processSpeed(m_values.size, m_values.hashTime));
     }
 
     if (hasDigest) {

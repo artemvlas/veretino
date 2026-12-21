@@ -65,7 +65,7 @@ public:
         : status(fileStatus), size(fileSize) {}
 
     FileValues(HashingPurpose hashPurpose, qint64 fileSize = -1)
-        : hash_purpose(hashPurpose), size(fileSize) {}
+        : hashPurpose(hashPurpose), size(fileSize) {}
 
     FileValues(qint64 fileSize)
         : size(fileSize) {}
@@ -74,11 +74,11 @@ public:
         : checksum(std::move(digest)) {}
 
     /*** Funcs ***/
-    Digest& defaultChecksum() { return (hash_purpose == Verify) ? reChecksum : checksum; }
-    const Digest& defaultChecksum() const { return (hash_purpose == Verify) ? reChecksum : checksum; }
+    Digest& defaultChecksum() { return (hashPurpose == Verify) ? reChecksum : checksum; }
+    const Digest& defaultChecksum() const { return (hashPurpose == Verify) ? reChecksum : checksum; }
 
     // bytes per one millisecond
-    inline qint64 hash_speed() const { return (hash_time > 0) ? (size / hash_time) : size; }
+    inline qint64 hashSpeed() const { return (hashTime > 0) ? (size / hashTime) : size; }
 
     bool verify() const { return checksum.verify(reChecksum); }
 
@@ -87,9 +87,9 @@ public:
 
     /*** Variables ***/
     FileStatus status = FileStatus::NotSet;
-    HashingPurpose hash_purpose = Generic;
+    HashingPurpose hashPurpose = Generic;
 
-    qint64 hash_time = -1;    // hashing time in milliseconds, -1 if not set
+    qint64 hashTime = -1;     // hashing time in milliseconds, -1 if not set
     qint64 size = -1;         // file size in bytes, -1 if not set
     Digest checksum;          // newly computed or imported from the database
     Digest reChecksum;        // the re-computed one (for verification purpose)

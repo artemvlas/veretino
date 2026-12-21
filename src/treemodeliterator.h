@@ -17,7 +17,7 @@ public:
     TreeModelIterator& nextFile();
     bool hasNext() const;
     const QModelIndex& index() const;
-    QVariant data(Column column = Column::ColumnName, int role = TreeItem::FallbackRole) const;
+    QVariant data(Column column, int role) const;
     QString path(const QModelIndex &root = QModelIndex()) const;
     qint64 size() const;
     FileStatus status() const;
