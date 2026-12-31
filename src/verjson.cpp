@@ -176,22 +176,22 @@ QString VerJson::getInfo(const QString &header_key) const
 
 QCryptographicHash::Algorithm VerJson::algorithm() const
 {
-    const QString first_value = !m_items.isEmpty() ? m_items.begin().value().toString()
-                                                   : QString();
-
     // main list object
-    DigestView dgStr(first_value.toUtf8());
+    const QJsonValue first_value = !m_items.isEmpty() ? m_items.begin().value() : QJsonValue();
+    const QByteArray first_digest =  first_value.toVariant().toByteArray();
+
+    DigestView dgStr(first_digest);
     if (dgStr)
         return dgStr.algorithm();
 
-    qWarning() << Q_FUNC_INFO << "Algo NOT selected by first value";
+    qWarning() << Q_FUNC_INFO << "Not selected by first value";
 
     // header object
     const QString strAlgo = findValue(m_header, QStringLiteral(u"Algo"));
 
     if (strAlgo.isEmpty()) {
-        qWarning() << "VerJson::algorithm >> Not found!";
-        return static_cast<QCryptographicHash::Algorithm>(0);
+        qWarning() << Q_FUNC_INFO << "Not found! SHA256 is used";
+        return QCryptographicHash::Sha256;
     }
 
     return AlgoString::strToAlgo(strAlgo);
