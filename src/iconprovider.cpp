@@ -6,6 +6,7 @@
 #include "iconprovider.h"
 #include "tools.h"
 #include "pathstr.h"
+#include <QFileInfo>
 
 const QString IconProvider::s_folderGeneric = QStringLiteral(u":/icons/generic");
 const QString IconProvider::s_folderDark = QStringLiteral(u":/icons/dark");

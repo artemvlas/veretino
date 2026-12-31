@@ -58,8 +58,8 @@ struct Chunks {
     bool decreaseTotal(T by_size) { if (remain() < by_size) return false; total -= by_size; return true; }
     bool isSet() const { return total > 0; }
     bool hasChunks() const { return done > 0; }
-    void addChunks(T number) { done += number; } // same as P <<
-    void addChunk() { ++done; }                  // same as ++P
+    Chunks& addChunks(T number) { done += number; return *this; } // same as P <<
+    Chunks& addChunk() { ++done; return *this; }                  // same as ++P
     void reset() { setTotal(0); }
 
     Chunks& operator<<(T done_number) { done += done_number; return *this; }

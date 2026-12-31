@@ -12,6 +12,7 @@
 #include "digestfile.h"
 #include <QPushButton>
 #include <QFile>
+#include <QFileInfo>
 #include <QClipboard>
 
 DialogFileProcResult::DialogFileProcResult(const QString &filePath, const FileValues &values, QWidget *parent)
